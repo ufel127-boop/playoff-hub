@@ -1,0 +1,37 @@
+{
+  "campaign": "Let's Get This Money | 2027 NFL Playoff Pool Hub",
+  "title": "Let's Get This Money | 2027 NFL Playoff Pool Hub",
+  "entryFeePerSquare": 20,
+  "payoutPerQuarter": 400,
+  "overtimeIncluded": false,
+  "acceptedPaymentMethods": [
+    "Cash App",
+    "Zelle",
+    "Cash"
+  ],
+  "firebaseUrl": "https://super-bowl-xli-default-rtdb.firebaseio.com",
+  "firebasePath": "playoffs/board",
+  "pools": [
+    {
+      "id": "playoffs",
+      "title": "Playoff Pool",
+      "file": "playoff-sheet-1.html",
+      "payoutType": "quarterly",
+      "payoutPerQuarter": 400
+    }
+  ],
+  "rounds": [
+    {
+      "title": "Wild Card",
+      "date": "Jan 16–18, 2027"
+    },
+    {
+      "title": "Divisional",
+      "date": "Jan 23–24, 2027"
+    },
+    {
+      "title": "Conference",
+      "date": "Jan 31, 2027"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playoff Pool | Let's Get This Money</title>
+<link rel="stylesheet" href="theme.css">
+<main data-board="playoffs/board">
+<nav><a href="index.html">← Hub</a><strong>Let's Get This Money</strong><button id="login">Commissioner Sign In</button></nav>
+<header><h1>Playoff Pool</h1><p id="round"></p></header>
+<section id="panel" class="panel" hidden>
+<h2>Commissioner Panel</h2>
+<div class="bar"><button id="toggle" hidden></button><button id="lock">Lock/Randomize Axes</button><button id="logout">Sign out</button></div>
+<p>Open Square immediately releases the reservation and removes its contact details.</p></section>
+<section id="soon" class="panel" hidden><h2>Opening Soon</h2><p>The commissioner will open this sheet for regulars.</p></section>
+<p id="state" role="status">Checking board…</p>
+<section id="sheet" hidden>
+<div class="bar"><strong id="count"></strong><p>Select an OPEN square. One new pick per phone number.</p></div>
+<div class="scroll"><div id="grid"></div></div>
+</section></main>
+<dialog><form>
+<h2 id="heading"></h2><p id="help"></p>
+<label>Name / Handle<input name="player" maxlength="40" autocomplete="nickname" required></label>
+<label>Email<input name="email" type="email" maxlength="60" autocomplete="email" required></label>
+<label>Phone<input name="phone" type="tel" maxlength="20" autocomplete="tel" required></label>
+<label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+<p role="alert"></p><div class="bar"><button type="button" id="cancel">Cancel</button><button class="primary" id="submit"></button></div>
+</form></dialog>
+<script src="firebase-config.js"></script><script src="carryover.js"></script></html>

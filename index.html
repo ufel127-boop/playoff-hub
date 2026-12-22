@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Let's Get This Money | 2027 NFL Playoff Pool Hub</title>
+<link rel="stylesheet" href="theme.css">
+<main>
+<nav><strong>Let's Get This Money</strong><small>2027 / NFL postseason</small></nav>
+<header class="hero">
+<svg viewBox="0 0 340 310" aria-hidden="true" fill="none" stroke="#00e5ff">
+<defs><linearGradient id="ball" x2="1" y2="1"><stop stop-color="#e2e8f0"/><stop offset=".46" stop-color="#12161f"/><stop offset="1" stop-color="#00e5ff"/></linearGradient></defs>
+<circle cx="170" cy="155" r="146" stroke-opacity=".2" stroke-dasharray="2 6"/>
+<circle cx="170" cy="155" r="123" stroke-opacity=".4"/>
+<g transform="rotate(-39 170 155)"><path d="M18 155Q170 -8 322 155Q170 318 18 155Z" fill="url(#ball)"/>
+<path d="M72 112Q91 155 72 198M268 112Q249 155 268 198" stroke="#e50914" stroke-width="13"/>
+<path d="M112 155H228M130 138V172M150 138V172M170 138V172M190 138V172M210 138V172" stroke="#e2e8f0" stroke-width="7"/></g></svg>
+<small>2027 NFL</small><h1>Playoff<br>Pool Hub</h1>
+<p>$20 / Square &nbsp; · &nbsp; $400 / Quarter &nbsp; · &nbsp; No Overtime</p></header>
+<div class="bar"><strong>Choose a round</strong><p>One shared board for all three rounds</p></div>
+<section class="cards"></section>
+<footer><p>Cash App &nbsp; / &nbsp; Zelle &nbsp; / &nbsp; Cash</p><button class="primary">Copy Text Invite Link</button></footer>
+</main>
+<script>
+fetch('playoff-config.json').then(r=>r.json()).then(config=>{
+ config.rounds.forEach(({title,date},i)=>{
+  const card=document.createElement('a');
+  card.href='playoff-sheet-1.html?round='+i;
+  card.innerHTML='<small>Round 0'+(i+1)+'</small><h2></h2><time></time><b>View board ↗</b>';
+  card.querySelector('h2').textContent=title;
+  card.querySelector('time').textContent=date;
+  document.querySelector('.cards').append(card);
+ });
+}).catch(()=>document.querySelector('.cards').textContent='Could not load rounds. Refresh to retry.');
+document.querySelector('button').onclick=async function(){
+ const message="Let's Get This Money! Join the 2027 NFL Playoff Pool. $20 per square, $400 per quarter. "+location.href;
+ try{await navigator.clipboard.writeText(message);this.textContent='Invite copied ✓'}
+ catch{prompt('Copy this invite',message)}
+};
+</script></html>
