@@ -1,36 +1,79 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Let's Get This Money | 2027 NFL Playoff Pool Hub</title>
 <link rel="stylesheet" href="theme.css">
-<main>
-<nav><strong>Let's Get This Money</strong><small>2027 / NFL postseason</small></nav>
-<header class="hero">
-<svg viewBox="0 0 340 310" aria-hidden="true" fill="none" stroke="#00e5ff">
-<defs><linearGradient id="ball" x2="1" y2="1"><stop stop-color="#e2e8f0"/><stop offset=".46" stop-color="#12161f"/><stop offset="1" stop-color="#00e5ff"/></linearGradient></defs>
-<circle cx="170" cy="155" r="146" stroke-opacity=".2" stroke-dasharray="2 6"/>
-<circle cx="170" cy="155" r="123" stroke-opacity=".4"/>
-<g transform="rotate(-39 170 155)"><path d="M18 155Q170 -8 322 155Q170 318 18 155Z" fill="url(#ball)"/>
-<path d="M72 112Q91 155 72 198M268 112Q249 155 268 198" stroke="#e50914" stroke-width="13"/>
-<path d="M112 155H228M130 138V172M150 138V172M170 138V172M190 138V172M210 138V172" stroke="#e2e8f0" stroke-width="7"/></g></svg>
-<small>2027 NFL</small><h1>Playoff<br>Pool Hub</h1>
-<p>$20 / Square &nbsp; · &nbsp; $400 / Quarter &nbsp; · &nbsp; No Overtime</p></header>
-<div class="bar"><strong>Choose a round</strong><p>One shared board for all three rounds</p></div>
-<section class="cards"></section>
-<footer><p>Cash App &nbsp; / &nbsp; Zelle &nbsp; / &nbsp; Cash</p><button class="primary">Copy Text Invite Link</button></footer>
+<main class="hub">
+<nav><strong>Let's Get This Money</strong><small>2027 / NFL Postseason</small></nav>
+<header class="stadium">
+ <span class="badge">2027 NFL • Playoff Pool Hub</span>
+ <h1>Playoff Pool Hub</h1>
+ <strong>Let's Get This Money • Football Squares</strong>
+ <p class="terms">$20 Per Square &nbsp; • &nbsp; $400 Per Quarter &nbsp; • &nbsp; No Overtime</p>
+</header>
+<div class="bar" id="rounds"><strong>Choose a round</strong><p>Each round has its own 100 squares</p></div>
+<section class="cards" aria-label="Playoff rounds">
+ <a href="playoff-sheet-1.html?round=0">
+  <div class="bar"><span>Round 01</span><b>$20 / Square</b></div>
+  <h2>Wild Card</h2>
+  <time>Jan 16–18, 2027</time><strong class="availability" role="status">Checking availability…</strong>
+  <p>POSTSEASON KICKOFF • Full weekend of Wild Card action</p>
+  <div class="payout"><span>Payout<br>Structure</span><strong>$400 / Qtr</strong></div>
+  <div class="cta">View Wild Card Board →</div>
+ </a>
+ <a href="playoff-sheet-1.html?round=1">
+  <div class="bar"><span>Round 02</span><b>$20 / Square</b></div>
+  <h2>Divisional</h2>
+  <time>Jan 23–24, 2027</time><strong class="availability" role="status">Checking availability…</strong>
+  <p>THE ELITE EIGHT • Divisional round playoff games</p>
+  <div class="payout"><span>Payout<br>Structure</span><strong>$400 / Qtr</strong></div>
+  <div class="cta">View Divisional Board →</div>
+ </a>
+ <a href="playoff-sheet-1.html?round=2">
+  <div class="bar"><span>Round 03</span><b>$20 / Square</b></div>
+  <h2>Conference</h2>
+  <time>Jan 31, 2027</time><strong class="availability" role="status">Checking availability…</strong>
+  <p>CHAMPIONSHIP SUNDAY • AFC &amp; NFC Conference Finals</p>
+  <div class="payout"><span>Payout<br>Structure</span><strong>$400 / Qtr</strong></div>
+  <div class="cta">View Conference Board →</div>
+ </a>
+</section>
+<footer>
+ <p>Accepted: <strong>Cash App • Zelle • Cash</strong> • Picks apply to one round only</p>
+ <button class="primary" type="button">
+ <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7 .1l4-4a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7-.1l-4 4a5 5 0 0 0 7 7l2-2"/></svg>
+ <span aria-live="polite">Copy Text Invite Link</span></button>
+</footer>
 </main>
+<script src="firebase-config.js"></script>
 <script>
-fetch('playoff-config.json').then(r=>r.json()).then(config=>{
- config.rounds.forEach(({title,date},i)=>{
-  const card=document.createElement('a');
-  card.href='playoff-sheet-1.html?round='+i;
-  card.innerHTML='<small>Round 0'+(i+1)+'</small><h2></h2><time></time><b>View board ↗</b>';
-  card.querySelector('h2').textContent=title;
-  card.querySelector('time').textContent=date;
-  document.querySelector('.cards').append(card);
+let revision=0;
+function checkOpen(){
+ const current=++revision;
+ document.querySelectorAll('.availability').forEach(async (label,index)=>{
+  const url=window.LGTM_FIREBASE.databaseURL+'/'+window.playoffRounds[index].firebasePath;
+  try{
+   const res=await fetch(url+'/squares.json',{cache:'no-store'});
+   if([401,403].includes(res.status)){if(current===revision)label.textContent='Unavailable';return}
+   if(!res.ok)throw Error();
+   const cells=Object.values(await res.json()||{}).filter(Boolean);
+   if(current!==revision)return;
+   label.textContent=cells.length===100?cells.filter(c=>c.status==='open').length+' / 100 open':'Opening soon';
+  }catch{if(current===revision)label.textContent='Check round for availability'}
  });
-}).catch(()=>document.querySelector('.cards').textContent='Could not load rounds. Refresh to retry.');
+}
+window.addEventListener('pageshow',checkOpen);
+setInterval(()=>{if(!document.hidden)checkOpen()},15000);
+if(location.protocol==='file:')document.querySelector('footer button').hidden=true;
+
 document.querySelector('button').onclick=async function(){
- const message="Let's Get This Money! Join the 2027 NFL Playoff Pool. $20 per square, $400 per quarter. "+location.href;
- try{await navigator.clipboard.writeText(message);this.textContent='Invite copied ✓'}
- catch{prompt('Copy this invite',message)}
+ const message="Let's Get This Money! Join the 2027 NFL Playoff Pool. $20 per square, $400 per quarter. "+location.href.split('#')[0];
+ const label=this.querySelector('span');
+ try{
+  await navigator.clipboard.writeText(message);
+  label.textContent='Invite copied ✓';
+  setTimeout(()=>label.textContent='Copy Text Invite Link',2500);
+ }catch{prompt('Copy this invite',message)}
 };
 </script></html>

@@ -13,25 +13,51 @@
   "firebasePath": "playoffs/board",
   "pools": [
     {
-      "id": "playoffs",
-      "title": "Playoff Pool",
-      "file": "playoff-sheet-1.html",
+      "id": "wild-card",
+      "title": "Wild Card",
+      "file": "playoff-sheet-1.html?round=0",
       "payoutType": "quarterly",
-      "payoutPerQuarter": 400
+      "payoutPerQuarter": 400,
+      "date": "Jan 16–18, 2027",
+      "firebasePath": "playoffs/board"
+    },
+    {
+      "id": "divisional",
+      "title": "Divisional",
+      "file": "playoff-sheet-1.html?round=1",
+      "payoutType": "quarterly",
+      "payoutPerQuarter": 400,
+      "date": "Jan 23–24, 2027",
+      "firebasePath": "playoffs/divisional"
+    },
+    {
+      "id": "conference",
+      "title": "Conference",
+      "file": "playoff-sheet-1.html?round=2",
+      "payoutType": "quarterly",
+      "payoutPerQuarter": 400,
+      "date": "Jan 31, 2027",
+      "firebasePath": "playoffs/conference"
     }
   ],
   "rounds": [
     {
       "title": "Wild Card",
-      "date": "Jan 16–18, 2027"
+      "date": "Jan 16–18, 2027",
+      "firebasePath": "playoffs/board",
+      "id": "wild-card"
     },
     {
       "title": "Divisional",
-      "date": "Jan 23–24, 2027"
+      "date": "Jan 23–24, 2027",
+      "firebasePath": "playoffs/divisional",
+      "id": "divisional"
     },
     {
       "title": "Conference",
-      "date": "Jan 31, 2027"
+      "date": "Jan 31, 2027",
+      "firebasePath": "playoffs/conference",
+      "id": "conference"
     }
   ]
 }

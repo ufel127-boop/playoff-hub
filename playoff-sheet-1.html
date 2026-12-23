@@ -1,25 +1,95 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Playoff Pool | Let's Get This Money</title>
 <link rel="stylesheet" href="theme.css">
-<main data-board="playoffs/board">
-<nav><a href="index.html">← Hub</a><strong>Let's Get This Money</strong><button id="login">Commissioner Sign In</button></nav>
-<header><h1>Playoff Pool</h1><p id="round"></p></header>
+<main>
+<nav><a class="backRounds" href="index.html#rounds">← Back to Rounds</a><strong>Let's Get This Money</strong><button id="login">Commissioner Sign In</button></nav>
+<header class="stadium"><span class="badge" id="roundTitle">2027 NFL</span><h1>Playoff Pool Board</h1><p class="terms" id="round"></p><p id="state" role="status">Checking board…</p></header>
+<div class="roundLinks" aria-label="Switch playoff round">
+<a href="?round=0">Wild Card</a><a href="?round=1">Divisional</a><a href="?round=2">Conference</a>
+</div><p class="sharedNote">Picks apply only to this round. Choose squares separately for each round.</p>
 <section id="panel" class="panel" hidden>
 <h2>Commissioner Panel</h2>
+<label>Commissioner SMS Number (for player receipts)<input id="commPhoneInput" type="tel" placeholder="10-digit number"></label>
+<button id="savePhone" type="button">Save number for this round</button> <small id="phoneStatus" role="status">Players can see this number.</small>
 <div class="bar"><button id="toggle" hidden></button><button id="lock">Lock/Randomize Axes</button><button id="logout">Sign out</button></div>
-<p>Open Square immediately releases the reservation and removes its contact details.</p></section>
-<section id="soon" class="panel" hidden><h2>Opening Soon</h2><p>The commissioner will open this sheet for regulars.</p></section>
-<p id="state" role="status">Checking board…</p>
+<div class="bar"><button id="masterGrid" class="primary" type="button">Update Master Grid</button>
+<span>Only #35 and #57 → MEHW · #46 and #80 → ⭐</span></div>
+<p id="masterResult" role="status"></p>
+<p>Select any square to assign or edit a name. Open Square immediately releases the reservation and removes its contact details.</p>
+<details><summary>Private roster and payments</summary><p id="balance"></p><button id="csv">Export CSV</button><div style="overflow:auto"><table><thead><tr><th>Square</th><th>Player</th><th>Mobile</th><th>Email</th><th>Method</th><th>Payment</th></tr></thead><tbody id="roster"></tbody></table></div></details></section>
+<section id="soon" class="panel" hidden><h2>Opening Soon</h2><p>This round is unavailable. No picks can be made here yet. <a href="index.html#rounds">Back to Rounds</a></p></section>
+
 <section id="sheet" hidden>
-<div class="bar"><strong id="count"></strong><p>Select an OPEN square. One new pick per phone number.</p></div>
-<div class="scroll"><div id="grid"></div></div>
-</section></main>
-<dialog><form>
+<div class="layout"><div class="board">
+<div class="bar"><button id="sync">Sync Now</button><strong id="count"></strong><a id="summary" href="#signup">Selected 0 • $0 →</a></div>
+<p id="pickHint">Tap open squares to select. Your name is a preview until you see “Locked In!”</p>
+<p class="swipe">Swipe sideways to see all 10 columns →</p><div class="scroll"><div id="grid"></div></div>
+</div><aside id="signup" class="panel">
+        <div class="panel-header"><div class="panel-title">Player Sign-Up Sheet</div></div>
+        <form id="signupForm">
+          <div class="form-group">
+            <label class="form-label" for="playerName">Full Name (Nickname) *</label>
+            <input class="form-input" id="playerName" type="text" maxlength="40" placeholder="e.g. Marcus Taylor (MT)" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="playerPhone">Mobile Number *</label>
+            <input class="form-input" id="playerPhone" type="tel" maxlength="20" placeholder="e.g. 301-555-0192" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="playerEmail">Email Address *</label>
+            <input class="form-input" id="playerEmail" type="email" maxlength="60" placeholder="e.g. marcus@email.com" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="squareInput">Type Square Numbers (1–100) or Tap Grid</label>
+            <div style="display:flex; gap:8px;">
+              <input class="form-input" id="squareInput" type="text" placeholder="e.g. 14, 27, 88" />
+              <button type="button" class="btn btn-ghost" id="applyNumbersBtn">Add</button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Selected Squares (<span id="selectedBadge">0</span>)</label>
+            <div class="selected-chips" id="selectedChips"><span style="font-size:12px; color:#64748b;">Tap open squares on the grid or enter numbers above.</span></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="paymentMethod">Payment Method *</label>
+            <select class="form-select" id="paymentMethod">
+              <option value="Cash App">Cash App</option>
+              <option value="Zelle">Zelle</option>
+              <option value="Cash">Cash</option>
+            </select>
+          </div>
+          <div class="summary-box">
+            <div>
+              <div style="font-size:11px; color:#94a3b8; text-transform:uppercase; font-weight:700;">Total Due</div>
+              <div style="font-size:1.35rem; font-weight:900; color:#f8fafc;" id="totalDueText">$0</div>
+            </div>
+            <button type="button" class="btn btn-ghost" id="clearPickBtn" style="padding:7px 10px; font-size:12px;">Clear</button>
+          </div>
+
+          <p id="notice" role="alert"></p><button type="submit" class="primary" id="lockPicks" style="width:100%; padding:12px; font-size:14px;">🔒 Lock In My Square(s)</button>
+        </form>
+<p>First come, first served. Only the commissioner can change a locked square. Payment is separate.</p></aside></div></section></main>
+<dialog id="receipt" aria-labelledby="receiptTitle">
+<h2 id="receiptTitle">Square(s) Locked In!</h2>
+<p id="receiptText"></p> <p id="textHelp">Open Messages, confirm the recipient and tap Send.</p>
+<a id="smsCommissionerLink" aria-describedby="textHelp"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 15a3 3 0 0 1-3 3H9l-6 4V6a3 3 0 0 1 3-3h11a3 3 0 0 1 3 3Z"/><path d="M7 9h9M7 13h6"/></svg> Text Confirmation to Commissioner</a>
+<button id="copyReceipt">Copy Receipt</button> <button class="primary" id="done">Back to board</button>
+</dialog>
+<dialog id="intake"><form>
 <h2 id="heading"></h2><p id="help"></p>
-<label>Name / Handle<input name="player" maxlength="40" autocomplete="nickname" required></label>
+
 <label>Email<input name="email" type="email" maxlength="60" autocomplete="email" required></label>
-<label>Phone<input name="phone" type="tel" maxlength="20" autocomplete="tel" required></label>
+
 <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
 <p role="alert"></p><div class="bar"><button type="button" id="cancel">Cancel</button><button class="primary" id="submit"></button></div>
 </form></dialog>
+<dialog id="details" aria-labelledby="squareTitle">
+<h2 id="squareTitle"></h2><p id="squareNote" style="overflow-wrap:anywhere"></p>
+<form id="manage" hidden>
+<label>Name / Handle<input id="displayName" required maxlength="40"></label>
+<div class="bar"><button class="primary" id="saveName"></button>
+<button type="button" id="payment"></button><button type="button" id="release">Open Square</button></div>
+</form>
+<button type="button" id="closeDetails" style="margin-top:12px">Close</button>
+</dialog>
 <script src="firebase-config.js"></script><script src="carryover.js"></script></html>
